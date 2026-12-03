@@ -76,7 +76,8 @@ const profileContent: Omit<PartnerProfile, "legacySlug" | "role" | "company" | "
     sourceUrl: "https://www.886studios.com/about/carter-wang",
     profileTitle: "About Carter",
     profile: [
-      `Carter Wang is a Venture Associate at 886 Studios, where he leads deal sourcing, researches and evaluates startups, and manages the founder pipeline for 886 Launchpad accelerator. He also oversees 886's content and social media presence, website, drives community building initiatives, and event programming in Taipei.`,
+      `Carter Wang is a Venture Associate at 886 Studios, where he leads deal sourcing, the Venture Scout program, and the 886 founder Residency.`,
+      `He also oversees 886's community building initiatives, events, content and social media presence, and website.`,
       `Before joining 886 Studios, Carter served as a Research Fellow at Contrary Research, writing investment memos on emerging startups, and was the Vice President and Head of the Venture Analyst team at Slug Fund at UC Santa Cruz, where he studied Business and Managerial Economics.`,
       [
         `Outside of work, Carter writes about technology, culture, and human nature in his Substack, `,

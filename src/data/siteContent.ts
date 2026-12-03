@@ -1731,6 +1731,7 @@ export const siteContent = {
         photo: "/assets/headshots/max-hsieh.webp",
         objectPosition: "top center",
         linkedinUrl: "https://www.linkedin.com/in/max-hsieh-8045875a",
+        xUrl: "https://x.com/maxhsieh0823",
       },
       {
         initials: "PC",
