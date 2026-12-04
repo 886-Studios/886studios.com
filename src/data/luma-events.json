@@ -1,6 +1,7 @@
 {
   "calendarId": "cal-YDazDmfi5UlPvrC",
   "upcomingEventIds": [
+    "evt-MmUhAJM7CXdnoJN",
     "evt-STBlRmtM94ek0gh"
   ],
   "events": [
@@ -193,7 +194,7 @@
     },
     {
       "id": "evt-STBlRmtM94ek0gh",
-      "title": "Launch w/ Us (Online AMA)",
+      "title": "Launch w/ 886 Studios (Online AMA)",
       "startAt": "2026-12-08T02:00:00.000Z",
       "endAt": "2026-12-08T03:00:00.000Z",
       "timezone": "Asia/Taipei",
@@ -201,6 +202,17 @@
       "locationName": "Online",
       "isOnline": true,
       "coverUrl": "https://images.lumacdn.com/uploads/pc/a18e803f-0cd5-4413-814b-df7e04360a5d.png"
+    },
+    {
+      "id": "evt-MmUhAJM7CXdnoJN",
+      "title": "Launch w/ 886 Studios (LatAm Edition)",
+      "startAt": "2026-12-15T13:00:00.000Z",
+      "endAt": "2026-12-15T14:00:00.000Z",
+      "timezone": "Asia/Taipei",
+      "url": "https://luma.com/ra0gw3jq",
+      "locationName": "Online",
+      "isOnline": true,
+      "coverUrl": "https://images.lumacdn.com/uploads/pr/4dcd93d9-10d9-435b-9bb6-94640efd5cfa.png"
     }
   ]
 }
