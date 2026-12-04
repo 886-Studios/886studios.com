@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { applicationUrl, siteConfig } from "../config/site";
-import { brand, socialLinks } from "../data/siteContent";
+import { brand, siteContent, socialLinks } from "../data/siteContent";
 import { socialIconPaths } from "../data/socialIcons";
 
 const socialDetails = {
@@ -22,6 +22,7 @@ const links = [
     ...socialDetails[platform],
     href: socialLinks.find((link) => link.platform === platform)!.href,
   })),
+  { platform: "calendar", label: "Events", href: siteContent.events.calendarUrl },
 ];
 const groups = [
   { id: "explore", label: "Explore", links: links.slice(0, 2) },
@@ -32,7 +33,7 @@ const groups = [
 
 <BaseLayout
   title="Links | 886 Studios"
-  description="Connect with 886 Studios. Apply to 886 Launchpad, visit our website, follow our social channels, join Discord, and read our newsletter on Substack."
+  description="Connect with 886 Studios. Apply to 886 Launchpad, visit our website, follow our social channels, join Discord, read our newsletter on Substack, and subscribe to our events on Luma."
   standalone
 >
   <header slot="header" class="links-header">
@@ -149,6 +150,11 @@ const groups = [
 
   .links-group:first-child .links-list {
     grid-template-columns: 1fr;
+  }
+
+  /* A lone last link in a two-column group spans the full row. */
+  .links-list > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .hub-link {
