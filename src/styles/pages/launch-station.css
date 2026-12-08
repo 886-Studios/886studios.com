@@ -31,16 +31,6 @@
   margin: 0;
 }
 
-body:has(#page-launch-station) .application-banner {
-  background: var(--bg-elevated);
-  color: var(--text-secondary);
-  border-bottom: 1px solid var(--border);
-}
-
-body:has(#page-launch-station) .application-banner a {
-  color: var(--purple-bright);
-}
-
 .launch-station-facts .prog-brief-fact dt {
   font-size: 0.8125rem;
   letter-spacing: 0.045em;
