@@ -1147,6 +1147,14 @@ export const siteContent = {
       },
       communityPhotos: [
         {
+          caption: "Workspace Gathering",
+          src: "/assets/launch-station/workspace-gathering-960.webp",
+          srcset: "/assets/launch-station/workspace-gathering-480.webp 480w, /assets/launch-station/workspace-gathering-960.webp 960w, /assets/launch-station/workspace-gathering-1440.webp 1440w",
+          alt: "A group gathered around a worktable with laptops and monitors",
+          width: 960,
+          height: 1280,
+        },
+        {
           caption: "After Prezzy Day",
           src: "/assets/launch-station/community-dinner-960.webp",
           srcset: "/assets/launch-station/community-dinner-480.webp 480w, /assets/launch-station/community-dinner-960.webp 960w, /assets/launch-station/community-dinner-1440.webp 1440w",
@@ -1161,6 +1169,14 @@ export const siteContent = {
           alt: "Six people smiling around a restaurant table during an 886 Residency community lunch",
           width: 960,
           height: 720,
+        },
+        {
+          caption: "Shared Meal",
+          src: "/assets/launch-station/shared-meal-960.webp",
+          srcset: "/assets/launch-station/shared-meal-480.webp 480w, /assets/launch-station/shared-meal-960.webp 960w, /assets/launch-station/shared-meal-1440.webp 1440w",
+          alt: "A group posing for a selfie along both sides of a restaurant table",
+          width: 960,
+          height: 1280,
         },
       ],
       lead:
@@ -1260,8 +1276,8 @@ export const siteContent = {
         title: "Invite-only for now",
         body: "Have a question or comment about 886 Residency?",
         cta: {
-          label: "Ask about the residency",
-          href: "mailto:carter@886studios.com?subject=886%20Residency%20inquiry",
+          label: "Express interest",
+          href: "https://app.notion.com/p/886studio/430b93834d6981e1820ffab3769b1c8a?v=430b93834d6981968b7a000c7aad4ed6&source=copy_link",
         },
       },
       card: {

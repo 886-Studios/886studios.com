@@ -109,6 +109,12 @@
   line-height: 1.45;
 }
 
+.launch-station-inquiry-email {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 @media (max-width: 640px) {
   .program-page .program-lead {
     font-size: 1rem;

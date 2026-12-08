@@ -24,6 +24,14 @@ const { launchStation } = siteContent.programs;
             {launchStation.joining.cta.label}
           </a>
           <p class="program-hero-status">{launchStation.status}</p>
+          <p class="program-hero-status">
+            <em>
+              Email <a
+                class="launch-station-inquiry-email"
+                href="mailto:carter@886studios.com?subject=886%20Residency%20inquiry"
+              >carter@886studios.com</a> for inquiries about the Residency.
+            </em>
+          </p>
         </div>
       </div>
       <dl class="launch-station-facts" aria-label="886 Residency facts">
@@ -82,9 +90,10 @@ const { launchStation } = siteContent.programs;
         {launchStation.communityPhotos.map((photo) => (
           <figure class="residency-snapshot">
             <img
+              class:list={{ "residency-snapshot-portrait": photo.height > photo.width }}
               src={photo.src}
               srcset={photo.srcset}
-              sizes="(max-width: 640px) calc(100vw - 72px), (max-width: 1160px) calc(50vw - 68px), 508px"
+              sizes="(max-width: 640px) calc(50vw - 34px), (max-width: 1160px) calc(50vw - 68px), 508px"
               alt={photo.alt}
               width={photo.width}
               height={photo.height}
