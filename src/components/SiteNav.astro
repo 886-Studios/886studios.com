@@ -6,10 +6,7 @@ interface Props {
 }
 
 const { currentPath } = Astro.props;
-const isResidencyPage = currentPath === "/residency";
-const isPreparationGuide = currentPath.startsWith("/resources/") || ["/incorporation-101", "/interview-guidebook"].includes(currentPath);
-const isProgramReview = isResidencyPage || isPreparationGuide;
-const navCta = isPreparationGuide ? { label: "Review program", href: "/launchpad" } : isResidencyPage ? siteContent.programs.launchStation.joining.cta : siteContent.nav.cta;
+const navCta = siteContent.nav.cta;
 
 const isActiveNavItem = (href: string) => {
   if (href === "/launchpad" || href === "/about") {
@@ -60,16 +57,16 @@ const isActiveNavItem = (href: string) => {
     <a
       class="nav-cta nav-cta--desktop"
       href={navCta.href}
-      target={isProgramReview ? undefined : "_blank"}
-      rel={isProgramReview ? undefined : "noopener noreferrer"}
-      data-analytics-event={isProgramReview ? "program_interest" : "application_started"}
-      data-analytics-label={isPreparationGuide ? "886_launchpad" : isResidencyPage ? "launch_station" : undefined}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-analytics-event="application_started"
+
       data-analytics-placement="global_nav_desktop"
-      aria-describedby={isProgramReview ? undefined : "nav-application-status"}
+      aria-describedby="nav-application-status"
     >
       {navCta.label}
     </a>
-    {!isProgramReview && <span class="sr-only" id="nav-application-status">{siteContent.programs.launchpad.status.announcement}</span>}
+    <span class="sr-only" id="nav-application-status">{siteContent.programs.launchpad.status.announcement}</span>
     <button type="button" class="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
       <span></span><span></span><span></span>
     </button>
@@ -112,16 +109,16 @@ const isActiveNavItem = (href: string) => {
       }
     </nav>
     <div class="mobile-drawer-footer">
-      {!isProgramReview && <p class="mobile-application-status" id="mobile-application-status">{siteContent.programs.launchpad.status.announcement}</p>}
+      <p class="mobile-application-status" id="mobile-application-status">{siteContent.programs.launchpad.status.announcement}</p>
       <a
         class="btn-pri btn-pri--full"
         href={navCta.href}
-        target={isProgramReview ? undefined : "_blank"}
-        rel={isProgramReview ? undefined : "noopener noreferrer"}
-        data-analytics-event={isProgramReview ? "program_interest" : "application_started"}
-        data-analytics-label={isPreparationGuide ? "886_launchpad" : isResidencyPage ? "launch_station" : undefined}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-analytics-event="application_started"
+
         data-analytics-placement="global_nav_mobile"
-        aria-describedby={isProgramReview ? undefined : "mobile-application-status"}
+        aria-describedby="mobile-application-status"
       >
         {navCta.label}
       </a>
