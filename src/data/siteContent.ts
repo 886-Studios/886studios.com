@@ -1277,7 +1277,7 @@ export const siteContent = {
         body: "Have a question or comment about 886 Residency?",
         cta: {
           label: "Express interest",
-          href: "https://app.notion.com/p/886studio/430b93834d6981e1820ffab3769b1c8a?v=430b93834d6981968b7a000c7aad4ed6&source=copy_link",
+          href: "https://886studio.notion.site/430b93834d6981088fd5fc7ada98b795?pvs=105",
         },
       },
       card: {
