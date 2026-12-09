@@ -20,13 +20,19 @@ test("Residency surfaces exclude non-partner, restricted, uncertain and retired 
   for (const name of ["OpenAI", "Supabase", "Granola", "Webflow"]) assert.ok(launchpad.includes(name), `Launchpad was unintentionally changed: ${name}`);
 });
 
+test("The Residency guide stays out of public discovery and the invitation notice appears only in the hero", async () => {
+  const residency = await readBuiltPage("/residency");
+  assert.doesNotMatch(residency, /\/residency-perks\b|View Residency perks/i);
+  assert.doesNotMatch(await readBuiltFile("sitemap.xml"), /\/residency-perks\b/);
+  assert.equal(textContent(residency).match(/Invite-only for now/g)?.length, 1);
+  assert.doesNotMatch(residency, /ls-joining-heading/);
+});
+
 test("Residency perks lists only partner offers with private access requests", async () => {
   const html = await readBuiltPage("/residency-perks");
   const url = "https://www.886studios.com/residency-perks";
   assert.equal(canonical(html), url);
-  assert.doesNotMatch(metadata(html, "robots"), /noindex/);
-  assert.match(await readBuiltFile("sitemap.xml"), new RegExp(`<loc>${url}</loc>`));
-  assert.ok(tags(await readBuiltPage("/residency"), "a").some(a => a.href === "/residency-perks"));
+  assert.match(metadata(html, "robots"), /noindex/);
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)[1];
   const requests = tags(main, "a").filter(a => a["aria-label"]?.startsWith("Request "));
   assert.equal(requests.length, 11);

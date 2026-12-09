@@ -129,7 +129,7 @@ const { launchStation } = siteContent.programs;
       </dl>
     </section>
 
-    <ProgramPerks id="ls-perks" program={launchStation.title} categories={residencyPerkCategories} guideHref="/residency-perks" />
+    <ProgramPerks id="ls-perks" categories={residencyPerkCategories} />
 
     <section class="launch-station-alternative" aria-labelledby="ls-launchpad-heading">
       <h2 id="ls-launchpad-heading">{launchStation.accelerator.title}</h2>
@@ -139,11 +139,8 @@ const { launchStation } = siteContent.programs;
       </a>
     </section>
 
-    <section class="launch-station-joining" aria-labelledby="ls-joining-heading">
-      <div class="launch-station-joining-copy">
-        <h2 id="ls-joining-heading">{launchStation.joining.title}</h2>
-        <p>{launchStation.joining.body} Email <a href="mailto:carter@886studios.com">carter@886studios.com</a>.</p>
-      </div>
+    <section class="launch-station-joining" aria-label="Residency inquiries">
+      <p class="launch-station-joining-copy">{launchStation.joining.body} Email <a href="mailto:carter@886studios.com">carter@886studios.com</a>.</p>
       <a
         class="btn-pri launch-station-contact"
         href={launchStation.joining.cta.href}

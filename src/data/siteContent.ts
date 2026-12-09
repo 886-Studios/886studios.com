@@ -1269,10 +1269,9 @@ export const siteContent = {
         cta: { label: "Explore 886 Launchpad →", href: "/launchpad" },
       },
       joining: {
-        title: "Invite-only for now",
         body: "Have a question or comment about 886 Residency?",
         cta: {
-          label: "Express interest",
+          label: "I’m interested",
           href: "https://886studio.notion.site/430b93834d6981088fd5fc7ada98b795?pvs=105",
         },
       },

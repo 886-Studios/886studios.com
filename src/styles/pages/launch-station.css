@@ -12,8 +12,7 @@
 }
 
 .launch-station-content > section > h2,
-#ls-perks-heading,
-.launch-station-joining-copy h2 {
+#ls-perks-heading {
   margin: 0 0 var(--space-md);
   color: var(--text-primary);
   font-size: clamp(1.875rem, 3.2vw, 2.5rem);
@@ -210,7 +209,7 @@
   }
 }
 
-.launch-station-joining-copy > p,
+.launch-station-joining-copy,
 .launch-station-activities {
   max-width: 68ch;
   text-wrap: pretty;
@@ -231,10 +230,6 @@
 
 .launch-station-joining-copy {
   min-width: 0;
-}
-
-.launch-station-joining-copy h2 {
-  margin-bottom: var(--space-sm);
 }
 
 .launch-station-joining-copy a {
@@ -359,8 +354,7 @@
   }
 
   .launch-station-content > section > h2,
-  #ls-perks-heading,
-  .launch-station-joining-copy h2 {
+  #ls-perks-heading {
     font-size: 1.75rem;
   }
 
