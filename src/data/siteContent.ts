@@ -1147,7 +1147,6 @@ export const siteContent = {
       },
       communityPhotos: [
         {
-          caption: "Workspace Gathering",
           src: "/assets/launch-station/workspace-gathering-960.webp",
           srcset: "/assets/launch-station/workspace-gathering-480.webp 480w, /assets/launch-station/workspace-gathering-960.webp 960w, /assets/launch-station/workspace-gathering-1440.webp 1440w",
           alt: "A group gathered around a worktable with laptops and monitors",
@@ -1155,7 +1154,6 @@ export const siteContent = {
           height: 1280,
         },
         {
-          caption: "After Prezzy Day",
           src: "/assets/launch-station/community-dinner-960.webp",
           srcset: "/assets/launch-station/community-dinner-480.webp 480w, /assets/launch-station/community-dinner-960.webp 960w, /assets/launch-station/community-dinner-1440.webp 1440w",
           alt: "Friends smiling for a selfie around a shared dinner table after 886 Residency Prezzy Day",
@@ -1163,7 +1161,6 @@ export const siteContent = {
           height: 720,
         },
         {
-          caption: "Community Lunch",
           src: "/assets/launch-station/community-lunch-960.webp",
           srcset: "/assets/launch-station/community-lunch-480.webp 480w, /assets/launch-station/community-lunch-960.webp 960w, /assets/launch-station/community-lunch-1440.webp 1440w",
           alt: "Six people smiling around a restaurant table during an 886 Residency community lunch",
@@ -1171,7 +1168,6 @@ export const siteContent = {
           height: 720,
         },
         {
-          caption: "Shared Meal",
           src: "/assets/launch-station/shared-meal-960.webp",
           srcset: "/assets/launch-station/shared-meal-480.webp 480w, /assets/launch-station/shared-meal-960.webp 960w, /assets/launch-station/shared-meal-1440.webp 1440w",
           alt: "A group posing for a selfie along both sides of a restaurant table",
