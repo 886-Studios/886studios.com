@@ -1052,9 +1052,9 @@ export const siteContent = {
             "The standard deal is a $100,000 USD investment for 8% through a SAFE. Follow-on investment from Lifelike Capital may also be available.",
         },
         {
-          question: "Do I need to attend in person in Taipei?",
+          question: "Do I need to be in Taipei?",
           answer:
-            "Yes. The program takes place in Taipei, and all co-founders are expected to attend the core program in person. Office space is provided for the full 10 weeks.",
+            "Yes. The program takes place in Taipei, and we expect all co-founders to attend in person. We can make exceptions when necessary, but we encourage every co-founder to join us in person if they can. We provide office space for all 10 weeks.",
         },
         {
           question: "Which stages and industries do you invest in?",

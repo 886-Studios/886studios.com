@@ -3,7 +3,7 @@ export const contentDates: Readonly<Record<string, string>> = {
   "/": "2026-11-09",
   "/incorporation-101": "2026-11-04",
   "/interview-guidebook": "2026-11-23",
-  "/launchpad": "2026-11-23",
+  "/launchpad": "2026-12-10",
   "/residency": "2026-12-09",
   "/residency-perks": "2026-12-09",
   "/resources": "2026-11-13",
