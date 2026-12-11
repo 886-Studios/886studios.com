@@ -1290,6 +1290,18 @@ export const siteContent = {
     // External coverage only; 886 Insights articles belong in the blog.
     newsItems: [
       {
+        title: "陳士駿、Kevin Lin 舉辦一場禁用手機的活動，親自回覆：台灣新創怎麼打全球、該怎麼被創投記住？",
+        href: "https://meet.bnext.com.tw/articles/view/53720",
+        source: "Meet創業小聚",
+        publishedAt: "2026-12-11",
+        image: {
+          src: "/assets/resources/news/steve-chen-kevin-lin-960.webp",
+          alt: "Steve Chen and Kevin Lin seated together at a table",
+          width: 2000,
+          height: 1333,
+        },
+      },
+      {
         title: "ikigai Launchpad Debuts in Taipei, Showcasing Taiwan’s Next Generation Startups",
         href: "https://meet-global.bnext.com.tw/articles/view/48332",
         source: "Meet Global",
