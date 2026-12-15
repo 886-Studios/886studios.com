@@ -1,7 +1,8 @@
 {
   "calendarId": "cal-YDazDmfi5UlPvrC",
   "upcomingEventIds": [
-    "evt-MmUhAJM7CXdnoJN"
+    "evt-MmUhAJM7CXdnoJN",
+    "evt-saoUJpSZW7awiAx"
   ],
   "events": [
     {
@@ -212,6 +213,17 @@
       "locationName": "Online",
       "isOnline": true,
       "coverUrl": "https://images.lumacdn.com/uploads/pr/4dcd93d9-10d9-435b-9bb6-94640efd5cfa.png"
+    },
+    {
+      "id": "evt-saoUJpSZW7awiAx",
+      "title": "Launch w/ 886 Studios (Online AMA)",
+      "startAt": "2026-12-16T03:00:00.000Z",
+      "endAt": "2026-12-16T04:00:00.000Z",
+      "timezone": "Asia/Taipei",
+      "url": "https://luma.com/rw49yefp",
+      "locationName": "Online",
+      "isOnline": true,
+      "coverUrl": "https://images.lumacdn.com/uploads/a9/892ef408-80f0-4178-a460-94fc81f5d360.png"
     }
   ]
 }
