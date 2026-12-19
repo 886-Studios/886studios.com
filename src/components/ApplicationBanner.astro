@@ -2,6 +2,7 @@
 import { siteContent } from "../data/siteContent";
 
 const { launchpad } = siteContent.programs;
+const { announcement } = siteContent;
 ---
 
 <aside
@@ -10,7 +11,11 @@ const { launchpad } = siteContent.programs;
   data-application-banner
 >
   <div class="application-banner-inner">
-    <p>{siteContent.announcement.message}</p>
+    <p>
+      <span class="application-banner-desktop">{announcement.message}</span>
+      <strong class="application-banner-mobile-title">{announcement.mobileMessage}</strong>
+      {" "}{announcement.note}
+    </p>
     <div class="application-banner-actions">
       <a
         href={launchpad.cta.href}
@@ -18,7 +23,7 @@ const { launchpad } = siteContent.programs;
         rel="noopener noreferrer"
         data-analytics-event="application_started"
         data-analytics-placement="announcement_banner"
-      >{siteContent.announcement.ctaLabel}</a>
+      >{announcement.ctaLabel}</a>
       <button
         class="application-banner-close"
         type="button"

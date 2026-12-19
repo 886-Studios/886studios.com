@@ -41,6 +41,10 @@ body:has(.application-banner:not([hidden])) #page-home .hero {
   display: contents;
 }
 
+.application-banner-mobile-title {
+  display: none;
+}
+
 .application-banner a {
   grid-column: 2;
   grid-row: 1;
@@ -84,32 +88,41 @@ body:has(.application-banner:not([hidden])) #page-home .hero {
   outline-offset: 3px;
 }
 
-@media (max-width: 640px) {
-  .application-banner-inner {
-    grid-template-columns: minmax(0, 1fr) 44px;
-    gap: 0 8px;
-    padding-inline: clamp(18px, 6vw, 24px);
-  }
-
-  .application-banner p {
-    font-size: 0.875rem;
-  }
-
-  .application-banner a {
-    grid-column: 1;
-    grid-row: 2;
-    justify-self: start;
-  }
-
-  .application-banner-close {
-    grid-column: 2;
-    align-self: start;
-  }
-}
-
 @media (max-width: 880px) {
   .application-banner {
     top: 0;
+  }
+
+  .application-banner-inner {
+    /* Match the close button's width on both sides to center the content. */
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    gap: 0;
+    padding: 8px 0;
+  }
+
+  .application-banner p {
+    grid-column: 2;
+    text-align: center;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .application-banner-desktop,
+  .application-banner a {
+    display: none;
+  }
+
+  .application-banner-mobile-title {
+    display: block;
+    font-size: var(--text-meta);
+    font-weight: 600;
+  }
+
+  .application-banner-close:focus-visible {
+    outline-offset: -2px;
   }
 
   body:has(.application-banner:not([hidden])) #page-home .hero {

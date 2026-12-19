@@ -31,7 +31,10 @@ function sendAnalyticsEvent(element: HTMLElement) {
   const properties: AnalyticsProperties = {
     path: window.location.pathname,
   };
-  const placement = element.dataset.analyticsPlacement;
+  const { analyticsPlacement, analyticsMobilePlacement } = element.dataset;
+  const placement = analyticsMobilePlacement && window.matchMedia("(max-width: 880px)").matches
+    ? analyticsMobilePlacement
+    : analyticsPlacement;
   const label = element.dataset.analyticsLabel;
   const destination = getDestination(element);
 

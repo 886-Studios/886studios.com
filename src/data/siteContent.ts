@@ -641,7 +641,9 @@ export const portfolioCompanies = [
 
 export const siteContent = {
   announcement: {
-    message: `ikigai Launchpad has been renamed to 886 Launchpad. ${launchpadFirstRoundBannerNote}`,
+    message: "ikigai Launchpad has been renamed to 886 Launchpad.",
+    mobileMessage: "ikigai Launchpad is now 886 Launchpad.",
+    note: launchpadFirstRoundBannerNote,
     ctaLabel: "Apply here",
   },
   nav: {
