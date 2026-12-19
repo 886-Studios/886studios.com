@@ -202,7 +202,7 @@ body.is-home nav.site-nav.is-scrolled {
     justify-self: start;
   }
 
-  .nav-cta--desktop {
+  .nav-cta {
     justify-self: end;
   }
 }

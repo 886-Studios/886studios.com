@@ -92,6 +92,7 @@
 
   .nav-inner {
     height: 100%;
+    gap: 13px;
     padding-inline: clamp(20px, 6vw, 28px);
     pointer-events: auto;
   }
@@ -115,9 +116,22 @@
   .nav-links {
     display: none;
   }
-  .nav-cta--desktop {
-    display: none;
+  .nav-cta {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin-inline-start: auto;
+    min-height: 36px;
+    padding: 6px 16px;
   }
+
+  /* Keep the compact header button's touch target at least 44px high. */
+  .nav-cta::before {
+    content: "";
+    position: absolute;
+    inset: -5px 0;
+  }
+
   .nav-hamburger {
     display: flex;
     background: transparent;
