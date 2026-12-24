@@ -2,6 +2,7 @@
 import PageHero from "../components/PageHero.astro";
 import { portfolioCompanies } from "../data/siteContent";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { getLogoSources } from "../lib/images";
 import { getPortfolioItemListSchema, pageMeta } from "../lib/seo";
 
 const alphabeticalPortfolioCompanies = [...portfolioCompanies].sort((a, b) =>
@@ -39,7 +40,7 @@ const alphabeticalPortfolioCompanies = [...portfolioCompanies].sort((a, b) =>
                 >
                   <img
                     class:list={["portfolio-logo-image", item.logo.imageClass]}
-                    src={item.logo.src}
+                    {...getLogoSources(item.logo, 34)}
                     alt={item.logo.alt}
                     width={item.logo.width}
                     height={item.logo.height}

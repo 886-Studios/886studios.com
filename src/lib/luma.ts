@@ -37,6 +37,20 @@ interface ArchivedLumaEvent {
 
 const DEFAULT_TIME_ZONE = "Asia/Taipei";
 
+// Keep the original URL for metadata, fallback, and artwork outside Luma's image service.
+export function getLumaCoverSrcset(coverUrl: string) {
+  const { origin, pathname, search } = new URL(coverUrl);
+  if (
+    origin !== "https://images.lumacdn.com" ||
+    search ||
+    !/^\/(?:event-covers|gallery-images|uploads)\/[\w./-]+$/.test(pathname)
+  ) return undefined;
+
+  return [192, 320, 480].map((width) =>
+    `${origin}/cdn-cgi/image/fit=cover,format=auto,quality=95,width=${width},height=${width},onerror=redirect${pathname} ${width}w`,
+  ).join(", ");
+}
+
 export function getLumaEvents(now = new Date()): LumaEventsResult {
   const events = (archive.events as ArchivedLumaEvent[])
     .map(toEventCard)

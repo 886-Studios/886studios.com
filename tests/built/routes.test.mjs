@@ -102,7 +102,7 @@ test("the homepage provides a crawlable link to the public social links page", a
   assert.doesNotMatch(metadata(page, "robots") ?? "", /\bnoindex\b/);
 });
 
-test("page styles are included where used and stay out of the shared homepage CSS", async () => {
+test("page styles are included only on the routes that use them", async () => {
   async function builtStyles(route) {
     const html = await readBuiltPage(route);
     const inline = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(([, css]) => css);
@@ -113,6 +113,7 @@ test("page styles are included where used and stay out of the shared homepage CS
   }
 
   const homeStyles = await builtStyles("/");
+  assert.match(homeStyles, /\.photo-track\b/);
   for (const [route, selector] of [
     ["/launchpad", /\.prog-testimonial-card\b/],
     ["/residency", /\.launch-station-content\b/],
@@ -120,9 +121,15 @@ test("page styles are included where used and stay out of the shared homepage CS
     ["/events", /\.events-year-stack\b/],
     ["/contact", /\.contact-paths\b/],
     ["/privacy", /\.privacy-notice\b/],
+    ["/resources", /\.res-library-toolbar\b/],
+    ["/newsroom", /\.about-news-grid\b/],
+    ["/team/kai", /\.partner-profile-hero\b/],
+    ["/portfolio/preciser", /\.startup-detail-shell\b/],
   ]) {
-    assert.match(await builtStyles(route), selector, `${route} should include its page styles`);
+    const styles = await builtStyles(route);
+    assert.match(styles, selector, `${route} should include its page styles`);
     assert.doesNotMatch(homeStyles, selector, `${route} styles should stay out of the shared CSS`);
+    assert.doesNotMatch(styles, /\.photo-track\b|\.hero-orb\b/, `${route} should exclude homepage motion styles`);
   }
 });
 

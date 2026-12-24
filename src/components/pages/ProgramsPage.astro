@@ -1,5 +1,6 @@
 ---
 import { siteContent } from "../../data/siteContent";
+import { getLogoSources } from "../../lib/images";
 import ProgramPerks from "../ProgramPerks.astro";
 
 const { launchpad, launchStation } = siteContent.programs;
@@ -230,7 +231,7 @@ const getPillarPhoto = (photo: (typeof launchpad.benefits)[number]["photo"]) => 
                   <div class="prog-testimonial-front-id">
                     <span class="prog-testimonial-logo" aria-hidden="true">
                       <img
-                        src={testimonial.logo.src}
+                        {...getLogoSources(testimonial.logo, 46)}
                         alt=""
                         width={testimonial.logo.width}
                         height={testimonial.logo.height}
@@ -353,38 +354,37 @@ const getPillarPhoto = (photo: (typeof launchpad.benefits)[number]["photo"]) => 
   let dragStart: { x: number; y: number } | null = null;
   let didDrag = false;
   let suppressNextClick = false;
-  let testimonialScrollFrame = 0;
 
-  const updateTestimonialCounter = () => {
-    if (!testimonialList || !testimonialCounter || testimonialCards.length === 0) return;
+  if (testimonialList && testimonialCounter && testimonialCards.length > 1) {
+    const mobile = window.matchMedia("(max-width: 640px)");
+    const lastIndex = testimonialCards.length - 1;
+    let step = 0;
+    let maxScroll = 0;
+    let currentIndex = 0;
 
-    const listLeft = testimonialList.getBoundingClientRect().left;
-    let closestIndex = 0;
-    let closestDistance = Number.POSITIVE_INFINITY;
+    const updateCounter = () => {
+      if (!mobile.matches || step <= 0) return;
+      const offset = Math.max(0, testimonialList.scrollLeft);
+      // The final card cannot always snap flush with the left edge.
+      const index = offset >= maxScroll - 1 ? lastIndex : Math.round(offset / step);
+      if (index === currentIndex) return;
 
-    testimonialCards.forEach((card, index) => {
-      const distance = Math.abs(card.getBoundingClientRect().left - listLeft);
+      currentIndex = index;
+      testimonialCounter.textContent = `${index + 1} / ${testimonialCards.length}`;
+    };
 
-      if (distance < closestDistance) {
-        closestIndex = index;
-        closestDistance = distance;
-      }
-    });
+    const measureCards = () => {
+      if (!mobile.matches) return;
+      // Cards use equal-width grid columns. Only measure the stride when the layout changes.
+      step = testimonialCards[1].offsetLeft - testimonialCards[0].offsetLeft;
+      maxScroll = testimonialList.scrollWidth - testimonialList.clientWidth;
+      updateCounter();
+    };
 
-    testimonialCounter.textContent = `${closestIndex + 1} / ${testimonialCards.length}`;
-  };
-
-  testimonialList?.addEventListener(
-    "scroll",
-    () => {
-      window.cancelAnimationFrame(testimonialScrollFrame);
-      testimonialScrollFrame = window.requestAnimationFrame(updateTestimonialCounter);
-    },
-    { passive: true },
-  );
-
-  window.addEventListener("resize", updateTestimonialCounter, { passive: true });
-  updateTestimonialCounter();
+    testimonialList.addEventListener("scroll", updateCounter, { passive: true });
+    window.addEventListener("resize", measureCards, { passive: true });
+    measureCards();
+  }
 
   const releaseBrush = (card: HTMLElement) => {
     const timer = brushReleaseTimers.get(card);

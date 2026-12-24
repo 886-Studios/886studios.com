@@ -1,6 +1,9 @@
 .resource-guide--database .guide-container { max-width: 1200px; }
 .resource-guide .ecosystem-database { display: block; padding-bottom: var(--space-3xl); }
 .ecosystem-database [hidden] { display: none !important; }
+@media (scripting: enabled) {
+  .database-controls[hidden] { display: grid !important; visibility: hidden; }
+}
 
 .database-controls { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-md); margin-top: var(--space-md); }
 .database-controls label { display: grid; gap: 8px; font-size: var(--text-meta); font-weight: 500; }

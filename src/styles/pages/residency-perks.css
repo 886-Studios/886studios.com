@@ -1,6 +1,15 @@
 /* Share the portfolio directory's typography, controls, rows and disclosure panels. */
 @import "../../../apps/perks-portal/public/styles.css";
 
+/* Use the site's preloaded variable font instead of the portal's four static fonts. */
+body { font-family: var(--font-sans); }
+@media (scripting: enabled) {
+  .filter-form[hidden] {
+    display: grid !important;
+    visibility: hidden;
+  }
+}
+
 body:has(.residency-perks-page)::after { content: none; }
 .residency-perks-header .nav-inner { display: flex; justify-content: flex-start; padding-inline: var(--gutter); }
 .residency-perks-title { padding: var(--space-3) 0 var(--space-4); }

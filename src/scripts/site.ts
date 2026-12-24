@@ -37,7 +37,6 @@ function initNavChrome() {
   const sectionDrawers = selectAll<HTMLDetailsElement>("[data-nav-group]");
   let hoverOpenedSection: HTMLDetailsElement | null = null;
   let sectionCloseTimer: number | undefined;
-  let previouslyFocusedElement: HTMLElement | null = null;
   let previousBodyOverflow = "";
   let previousHtmlOverflow = "";
   let previousBodyPosition = "";
@@ -122,8 +121,8 @@ function initNavChrome() {
   };
 
   const openDrawer = () => {
+    lockedScrollY = window.scrollY;
     closeSectionDrawers();
-    previouslyFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : hamburger;
     drawer.setAttribute("aria-hidden", "false");
     hamburger.setAttribute("aria-expanded", "true");
     hamburger.setAttribute("aria-label", "Close menu");
@@ -138,7 +137,6 @@ function initNavChrome() {
     previousBodyPosition = document.body.style.position;
     previousBodyTop = document.body.style.top;
     previousBodyWidth = document.body.style.width;
-    lockedScrollY = window.scrollY;
     document.documentElement.classList.add("mobile-menu-open");
     document.body.classList.add("mobile-menu-open");
     document.documentElement.style.overflow = "hidden";
@@ -169,11 +167,9 @@ function initNavChrome() {
     document.body.style.top = previousBodyTop;
     document.body.style.width = previousBodyWidth;
     scrollToImmediately(lockedScrollY);
-    const focusTarget = previouslyFocusedElement?.getClientRects().length
-      ? previouslyFocusedElement
-      : nav.querySelector<HTMLElement>("a[href]");
+    // A tap in WebKit need not focus the button that opened the drawer.
+    const focusTarget = desktopViewport.matches ? nav.querySelector<HTMLElement>("a[href]") : hamburger;
     focusTarget?.focus({ preventScroll: true });
-    previouslyFocusedElement = null;
     previousBodyOverflow = "";
     previousHtmlOverflow = "";
     previousBodyPosition = "";
@@ -240,18 +236,6 @@ function initNavChrome() {
   });
 }
 
-function initCachedPageAnimationReplay() {
-  window.addEventListener("pageshow", (event) => {
-    if (!event.persisted) return;
-
-    selectAll<HTMLElement>(".hero-h1, .hero-sub, .hero-actions, .eyebrow").forEach((element) => {
-      element.style.animationName = "none";
-      void element.getBoundingClientRect();
-      element.style.animationName = "";
-    });
-  });
-}
-
 function initScrollReveal() {
   const revealElements = selectAll<HTMLElement>(".reveal");
   if (revealElements.length === 0) return;
@@ -280,12 +264,11 @@ function initScrollReveal() {
 }
 
 function initPortfolioReturnPosition() {
+  if (window.location.pathname.replace(/\/$/, "") !== "/portfolio") return;
+
   const storageKey = "886:portfolio-scroll-y";
-  const isPortfolioIndex = window.location.pathname.replace(/\/$/, "") === "/portfolio";
 
   const restorePortfolioPosition = async () => {
-    if (!isPortfolioIndex) return;
-
     let storedPosition: string | null;
     try {
       storedPosition = window.sessionStorage.getItem(storageKey);
@@ -305,24 +288,19 @@ function initPortfolioReturnPosition() {
     });
   };
 
-  if (isPortfolioIndex) {
-    if (document.readyState === "complete") void restorePortfolioPosition();
+  select<HTMLElement>(".portfolio-directory")?.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element) || !event.target.closest(".portfolio-link")) return;
+    try {
+      window.sessionStorage.setItem(storageKey, String(window.scrollY));
+    } catch {
+      // Navigation still works when the browser blocks session storage.
+    }
+  });
 
-    selectAll<HTMLAnchorElement>(".portfolio-directory .portfolio-link").forEach((link) => {
-      link.addEventListener("click", () => {
-        try {
-          window.sessionStorage.setItem(storageKey, String(window.scrollY));
-        } catch {
-          // Navigation still works when the browser blocks session storage.
-        }
-      });
-    });
-  }
-
+  if (document.readyState === "complete") void restorePortfolioPosition();
   window.addEventListener("pageshow", restorePortfolioPosition);
 }
 
 initNavChrome();
-initCachedPageAnimationReplay();
 initPortfolioReturnPosition();
 initScrollReveal();

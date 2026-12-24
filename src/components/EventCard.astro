@@ -1,5 +1,5 @@
 ---
-import type { LumaEventCard } from "../lib/luma";
+import { getLumaCoverSrcset, type LumaEventCard } from "../lib/luma";
 
 interface Props {
   event: LumaEventCard;
@@ -8,6 +8,7 @@ interface Props {
 }
 
 const { event, tag, highlight = false } = Astro.props;
+const coverSrcset = event.coverUrl && getLumaCoverSrcset(event.coverUrl);
 const mediaClass = event.coverUrl ? "ev-media" : "ev-media ev-media--date-only";
 const cardClass = `ev-card${event.url ? " ev-card--link" : ""}${highlight ? " ev-card--featured" : ""}`;
 const isLearnMore = tag.toLowerCase() === "learn more";
@@ -35,6 +36,8 @@ const tagLabel = isLearnMore ? "Learn more" : tag;
           <img
             class="ev-thumb"
             src={event.coverUrl}
+            srcset={coverSrcset}
+            sizes={coverSrcset && (highlight ? "148px" : "88px")}
             alt=""
             width="96"
             height="96"
@@ -65,6 +68,8 @@ const tagLabel = isLearnMore ? "Learn more" : tag;
           <img
             class="ev-thumb"
             src={event.coverUrl}
+            srcset={coverSrcset}
+            sizes={coverSrcset && "88px"}
             alt=""
             width="96"
             height="96"

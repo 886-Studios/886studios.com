@@ -427,6 +427,7 @@ verify the public HTTPS response, content type, file contents, and legacy redire
 
 ```text
 src/
+  assets/fonts/                 Geist variable font subsets
   components/
     PageHero.astro              shared inner-page hero scaffold
     SiteNav.astro               global navigation markup
@@ -449,17 +450,20 @@ src/
     BaseLayout.astro            document shell, metadata, global chrome
   lib/
     blog.ts                     merged local Markdown and Substack blog source
+    images.ts                   responsive logo sources from the variant manifest
     luma.ts                     archived Luma event-card normalization
     seo.ts                      metadata content and reusable JSON-LD helpers
     substack.ts                 Substack RSS adapter and article normalization
     urls.ts                     shared safe-link helpers for data-driven links
   pages/                        Astro route entrypoints and generated sitemap
   scripts/
+    application-banner.js       restore the saved dismissal before first paint
     site.ts                     global browser behavior
     home.ts                     homepage-only browser behavior
   styles/
-    global.css                  ordered stylesheet entry point
-    global/                     foundations, navigation, page sections, and late overrides
+    global.css                  shared stylesheet entry point
+    global/                     foundations, navigation, and reusable sections
+    pages/                      styles imported by individual routes
 public/                         static assets
 scripts/
   check-seo.mjs                 generated-site SEO regression checks
@@ -494,31 +498,29 @@ Commit small, reviewed slices.
 
 ### Styling workflow
 
-`BaseLayout.astro` imports `src/styles/global.css`, which lists the shared stylesheets
-in cascade order. The build bundles these imports together; splitting source files
-does not add browser stylesheet requests.
+`BaseLayout.astro` imports `src/styles/global.css` in cascade order. Import page
+styles from the route that needs them so other pages can skip those downloads.
+The layout preloads only the Latin subset of Geist. Keep its URL in sync with
+the corresponding font face in `global/fonts.css`. The font license ships in
+`public/assets/fonts/OFL.txt`.
 
-| Files under `src/styles/global/` | Responsibility |
+| Files under `src/styles/` | Responsibility |
 | --- | --- |
-| `foundation.css` | Reset, design tokens, typography, focus, reveal states, and document structure. |
-| `navigation.css` | Desktop navigation, dropdowns, and the mobile drawer. |
-| `page-shell.css`, `sections.css`, `buttons.css`, `page-hero.css` | Shared page structure, sections, actions, and inner-page heroes. |
-| `home-hero.css`, `photo-marquee.css`, `program-cards.css` | Homepage hero, photo strip, and program cards. |
-| `partner-portfolio.css` | Company logos, portfolio directory, and startup detail patterns. |
-| `launchpad.css`, `launch-station.css` | The two program pages. |
-| `resources.css`, `blog.css` | Resource library and blog index/article styles. |
-| `about.css`, `partner-profiles.css` | About/Team layouts and partner profiles. |
-| `events.css`, `contact.css`, `privacy.css` | Event cards, contact paths, and privacy notice. |
-| `footer-newsletter.css` | Footer and newsletter strip. |
-| `responsive.css` | Later home-density rules, cross-page responsive rules, and reduced-motion behavior. |
-| `utilities.css` | Structural helpers and final page-specific adjustments. |
+| `global/fonts.css`, `global/foundation.css` | Fonts, reset, design tokens, focus, reveal states, and document structure. |
+| `global/navigation.css`, `global/application-banner.css` | Navigation, dropdowns, mobile drawer, and announcement. |
+| `global/page-shell.css`, `global/sections.css`, `global/buttons.css`, `global/page-hero.css` | Shared page structure, sections, actions, and inner-page heroes. |
+| `pages/home.css` | Imports the hero, photo marquee, and program card styles from `global/` and sets homepage breakpoints and reduced motion. |
+| `global/partner-portfolio.css`, `pages/portfolio-profile.css` | Company logos and directory rows, then individual startup profiles. |
+| `pages/program.css`, `pages/launchpad.css`, `pages/launch-station.css`, `pages/residency-perks.css` | Programs and the public perks directory. |
+| `pages/resources.css`, `resource-guide.css`, `ecosystem-database.css`, `pages/blog.css` | Resource library, guides, ecosystem directory, and blog. |
+| `global/about.css`, `pages/partner-profiles.css`, `newsroom.css` | About and team layouts, partner profiles, and news. |
+| `pages/events.css`, `pages/contact.css`, `pages/privacy.css` | Event cards, contact paths, and privacy notice. |
+| `global/footer-newsletter.css` | Footer and newsletter strip. |
+| `global/responsive.css`, `global/utilities.css` | Cross-page breakpoints, reduced motion, and structural helpers. |
 
-Choose the file that owns the page or pattern, using the table above; the manifest
-is the authoritative load order, not an alphabetical index. Keep that order and
-the rule order within each file. Repeated selectors may be intentional breakpoint
-or state overrides; moving them together can change the
-cascade. Keep late overrides after the base rules until a separate, verified cleanup.
-Existing guide, newsroom, ecosystem, and component-scoped styles keep their own imports.
+Preserve import order and the rule order within each file. Repeated selectors
+may be intentional breakpoint or state overrides. Keep late overrides after
+the base rules.
 
 For a stylesheet extraction, run `npm run validate`, compare the emitted CSS with a
 before-build, and check the affected routes at desktop and phone widths. Include the

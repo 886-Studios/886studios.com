@@ -1,5 +1,7 @@
 ---
 import "../styles/global.css";
+import geistLatin from "../assets/fonts/geist-latin.woff2?url";
+import announcementScript from "../scripts/application-banner.js?url";
 import ApplicationBanner from "../components/ApplicationBanner.astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 import GoogleAnalytics from "../components/GoogleAnalytics.astro";
@@ -102,9 +104,12 @@ const structuredDataJson = canonicalUrl
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <GoogleAnalytics measurementId={googleAnalyticsId} />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="preload" as="font" type="font/woff2" href={geistLatin} crossorigin />
+    {/* Resolve the saved dismissal before first paint so the main content stays in place. */}
+    {!standalone && <script is:inline type="module" src={announcementScript} blocking="render"></script>}
+    <GoogleAnalytics measurementId={googleAnalyticsId} />
     <meta name="color-scheme" content="dark" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="application-name" content={siteConfig.name} />
@@ -199,14 +204,9 @@ const structuredDataJson = canonicalUrl
         />
       ))
     }
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href={isManifestoPage
-        ? "https://fonts.googleapis.com/css2?family=Geist:wght@400..750&family=Geist+Mono:wght@400..700&display=swap"
-        : "https://fonts.googleapis.com/css2?family=Geist:wght@400..750&display=swap"}
-      rel="stylesheet"
-    />
+    {isManifestoPage && (
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..700&display=swap" />
+    )}
     {structuredDataJson && <script type="application/ld+json" is:inline set:html={structuredDataJson} />}
   </head>
   <body class:list={[currentPath === "/" && "is-home", isPortfolioProfilePage && "is-portfolio-profile", isManifestoPage && "is-manifesto", isResourceGuide && "is-resource-guide"]}>

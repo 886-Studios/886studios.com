@@ -59,6 +59,13 @@ const imageGroups = [
     omitWidthSuffix: true,
   },
   {
+    // Directory marks and testimonial logos render at 46 CSS pixels or less.
+    directory: "portfolio",
+    pattern: /\.(?:jpe?g|png)$/i,
+    widths: [144],
+    lossless: true,
+  },
+  {
     directory: "programs/testimonials",
     pattern: /\.(?:jpe?g|png)$/i,
     widths: [720],
@@ -92,6 +99,12 @@ const singleImages = [
     width: 512,
     quality: 84,
   },
+  {
+    source: "programs/testimonials/sendjoy-logo.webp",
+    output: "programs/testimonials/sendjoy-logo-144.webp",
+    width: 144,
+    lossless: true,
+  },
   // Directory portraits render at up to 200 CSS px; keep originals for profiles.
   ...["james-hong-portrait", "patryk-chojecki"].map((name) => ({
     source: `headshots/team/${name}.webp`,
@@ -101,10 +114,12 @@ const singleImages = [
   })),
 ];
 
-async function toWebp(sourcePath, outputPath, width, quality) {
+async function toWebp(sourcePath, outputPath, width, { quality, lossless }) {
   const key = path.relative(publicAssets, outputPath).split(path.sep).join("/");
   const resize = { width, withoutEnlargement: true, fit: "inside" };
-  const webp = { quality, alphaQuality: 90, effort: 5, smartSubsample: true };
+  const webp = lossless
+    ? { lossless: true, effort: 5 }
+    : { quality, alphaQuality: 90, effort: 5, smartSubsample: true };
   const source = await readFile(sourcePath);
   sourceSizes.set(sourcePath, source.length);
   const existingOutput = await readIfPresent(outputPath);
@@ -151,7 +166,7 @@ for (const group of imageGroups) {
     for (const width of group.widths) {
       const suffix = group.omitWidthSuffix ? "" : `-${width}`;
       const outputPath = path.join(directoryPath, `${basename}${suffix}.webp`);
-      await toWebp(sourcePath, outputPath, width, group.quality);
+      await toWebp(sourcePath, outputPath, width, group);
     }
   }
 }
@@ -159,7 +174,7 @@ for (const group of imageGroups) {
 for (const image of singleImages) {
   const sourcePath = path.join(publicAssets, image.source);
   const outputPath = path.join(publicAssets, image.output);
-  await toWebp(sourcePath, outputPath, image.width, image.quality);
+  await toWebp(sourcePath, outputPath, image.width, image);
 }
 
 const manifest = `${JSON.stringify(variants, null, 2)}\n`;

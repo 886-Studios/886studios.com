@@ -1,5 +1,6 @@
 ---
 import { siteContent } from "../../data/siteContent";
+import { getLogoSources } from "../../lib/images";
 
 const { home } = siteContent;
 const photoLoopSets = [false, true];
@@ -43,7 +44,7 @@ const getPhotoSrcset = (src: string) =>
     </div>
   </section>
 
-  <section class="photo-showcase reveal" aria-label="886 Studios photo slideshow">
+  <section class="photo-showcase" aria-label="886 Studios photo slideshow">
     <div class="photo-rail" aria-label="886 Studios photo slideshow">
       <div class="photo-track">
         {photoLoopSets.map((isHidden) => (
@@ -54,12 +55,11 @@ const getPhotoSrcset = (src: string) =>
                   <img
                     src={photo.src}
                     srcset={getPhotoSrcset(photo.src)}
-                    sizes="(max-width: 520px) 72vw, (max-width: 1267px) 30vw, 380px"
+                    sizes="(max-width: 720px) min(72vw, 300px), clamp(248px, 30vw, 380px)"
                     alt={photo.alt}
                     width={photo.width}
                     height={photo.height}
-                    loading={isHidden ? "lazy" : "eager"}
-                    fetchpriority={!isHidden && photoIndex < 2 ? "high" : undefined}
+                    loading={!isHidden && photoIndex < 2 ? "eager" : "lazy"}
                     decoding="async"
                   />
                 </figure>
@@ -72,7 +72,7 @@ const getPhotoSrcset = (src: string) =>
   </section>
 
   <!-- Programs strip -->
-  <div class="section reveal">
+  <div class="section">
     <h2 class="section-h2">{home.programs.title}</h2>
     <div class="home-programs-flow">
       <article class="home-program-feature">
@@ -118,7 +118,7 @@ const getPhotoSrcset = (src: string) =>
     </div>
   </div>
 
-  <div class="section home-portfolio reveal reveal-delay-1">
+  <div class="section home-portfolio">
     <div class="portfolio-block">
       <h2 class="section-h2">Our portfolio</h2>
       <ul class="portfolio-list" aria-label="Portfolio companies">
@@ -134,7 +134,7 @@ const getPhotoSrcset = (src: string) =>
                 >
                   <img
                     class:list={["portfolio-logo-image", item.logo.imageClass]}
-                    src={item.logo.src}
+                    {...getLogoSources(item.logo, 34)}
                     alt={item.logo.alt}
                     width={item.logo.width}
                     height={item.logo.height}

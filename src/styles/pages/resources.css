@@ -46,6 +46,14 @@ resource-library [hidden] {
   display: none !important;
 }
 
+/* Reserve the toolbar's responsive height until the filters are interactive. */
+@media (scripting: enabled) {
+  .res-library-toolbar[hidden] {
+    display: grid !important;
+    visibility: hidden;
+  }
+}
+
 resource-library ::selection {
   background: var(--purple-deep);
   color: var(--text-primary);
