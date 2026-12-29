@@ -1,7 +1,7 @@
 ---
 import ArticleSubscribe from "../ArticleSubscribe.astro";
 import BackLink from "../BackLink.astro";
-import { launchpadFirstRoundNote, launchpadNextBatchNumber } from "../../data/launchpadSchedule";
+import { launchpadDeadlineNote, launchpadNextBatchNumber } from "../../data/launchpadSchedule";
 import { getBlogAuthorHref } from "../../lib/blog";
 import {
   blogConfig,
@@ -66,7 +66,7 @@ const showRecruitmentNote = post.source === "substack" && archivedRecruitmentPos
       <aside class="blog-post-recruitment" aria-label="Current 886 Launchpad recruitment">
         <p>
           <strong>We’re now recruiting for 886 Launchpad Batch {launchpadNextBatchNumber}.</strong>
-          {" "}{launchpadFirstRoundNote}{" "}<a href="/launchpad">See current program details</a>.
+          {" "}{launchpadDeadlineNote}{" "}<a href="/launchpad">See current program details</a>.
         </p>
       </aside>
     )}

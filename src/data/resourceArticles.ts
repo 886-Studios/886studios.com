@@ -1,4 +1,4 @@
-import { launchpadFirstRoundNote } from "./launchpadSchedule";
+import { launchpadDeadlineNote } from "./launchpadSchedule";
 
 type ResourceLink = {
   label: string;
@@ -1251,7 +1251,8 @@ export const standaloneResourceArticles: ResourceArticle[] = [
       {
         title: "After the Interview",
         paragraphs: [
-          `If we have additional follow-up questions, our operations team will contact you via email. If our partners wish to have further discussions, we may request a second round of interviews. ${launchpadFirstRoundNote} We will contact you by email with next steps.`,
+          "If we have additional follow-up questions, our operations team will contact you via email. If our partners wish to have further discussions, we may request a second round of interviews. We will contact you by email with next steps.",
+          launchpadDeadlineNote,
           "Good luck to all applicants!",
         ],
       },

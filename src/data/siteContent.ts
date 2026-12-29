@@ -1,12 +1,13 @@
 import { applicationUrl } from "../config/site";
 import {
-  launchpadFirstRoundBannerNote,
-  launchpadFirstRoundEndDate,
-  launchpadFirstRoundNote,
+  launchpadApplicationDeadline,
+  launchpadApplicationRound,
+  launchpadBannerNote,
+  launchpadDeadlineNote,
   launchpadNextBatch,
 } from "./launchpadSchedule";
 
-const launchpadScheduleNote = `${launchpadFirstRoundNote} The next 886 Launchpad batch will take place in ${launchpadNextBatch}.`;
+const launchpadScheduleNote = `${launchpadDeadlineNote} The next 886 Launchpad batch will take place in ${launchpadNextBatch}.`;
 
 export const brand = {
   name: "886 Studios",
@@ -643,7 +644,7 @@ export const siteContent = {
   announcement: {
     message: "ikigai Launchpad has been renamed to 886 Launchpad.",
     mobileMessage: "ikigai Launchpad is now 886 Launchpad.",
-    note: launchpadFirstRoundBannerNote,
+    note: launchpadBannerNote,
     ctaLabel: "Apply here",
   },
   nav: {
@@ -782,7 +783,7 @@ export const siteContent = {
       status: {
         nextBatch: launchpadNextBatch,
         announcement: launchpadScheduleNote,
-        summary: `${launchpadFirstRoundNote} Next batch is ${launchpadNextBatch}.`,
+        summary: `${launchpadDeadlineNote} Next batch is ${launchpadNextBatch}.`,
       },
       cta: {
         label: "Apply to 886 Launchpad",
@@ -1013,11 +1014,11 @@ export const siteContent = {
         milestones: [
           {
             date: "Open now",
-            label: "Applications",
+            label: `${launchpadApplicationRound} applications`,
           },
           {
-            date: launchpadFirstRoundEndDate,
-            label: "First round of acceptances ends",
+            date: launchpadApplicationDeadline,
+            label: `${launchpadApplicationRound} deadline`,
           },
           {
             date: launchpadNextBatch,
@@ -1046,7 +1047,7 @@ export const siteContent = {
         },
         {
           question: "When is the next batch?",
-          answer: `The next batch is ${launchpadNextBatch}. ${launchpadFirstRoundNote}`,
+          answer: `The next batch is ${launchpadNextBatch}. ${launchpadDeadlineNote}`,
         },
         {
           question: "What are the investment terms?",
@@ -1267,7 +1268,7 @@ export const siteContent = {
       },
       accelerator: {
         title: "What about the accelerator?",
-        body: `Residents can apply to 886 Launchpad through the same application process as everyone else. ${launchpadFirstRoundNote} A desk isn't an acceptance, but working alongside us is a great way to get to know each other.`,
+        body: `Residents can apply to 886 Launchpad through the same application process as everyone else. ${launchpadDeadlineNote} A desk isn't an acceptance, but working alongside us is a great way to get to know each other.`,
         cta: { label: "Explore 886 Launchpad →", href: "/launchpad" },
       },
       joining: {
