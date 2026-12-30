@@ -1931,6 +1931,6 @@ export const siteContent = {
     },
   },
   footer: {
-    copy: "© 886 Studios 2026",
+    copy: `© ${new Date().getFullYear()} 886 Studios`,
   },
 };

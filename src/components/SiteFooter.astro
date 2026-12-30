@@ -11,17 +11,17 @@ const { hideSocials = false } = Astro.props;
 
 <footer class="site-footer">
   <div class="footer-inner">
-    <a class="footer-logo" href="/">
-      <img src={brand.logoUrl} alt={brand.logoAlt} width={brand.logoWidth} height={brand.logoHeight} loading="lazy" decoding="async" />
-    </a>
     <div class="footer-copy">
+      <a class="footer-logo" href="/">
+        <img src={brand.logoUrl} alt={brand.logoAlt} width={brand.logoWidth} height={brand.logoHeight} loading="lazy" decoding="async" />
+      </a>
       <span>{siteContent.footer.copy}</span>
-      <div class="footer-links">
-        <a class="footer-link" href="/contact">Contact</a>
-        <a class="footer-link" href="/links">Social links</a>
-        <a class="footer-link" href="/privacy">Privacy</a>
-      </div>
     </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a class="footer-link" href="/contact">Contact</a>
+      <a class="footer-link" href="/links">Social links</a>
+      <a class="footer-link" href="/privacy">Privacy</a>
+    </nav>
     {!hideSocials && <SocialLinks />}
   </div>
 </footer>
